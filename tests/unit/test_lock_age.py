@@ -82,5 +82,6 @@ def test_the_entry_point_exits_1_on_a_young_release(
 def test_this_repository_lock_file_parses() -> None:
     text = (Path(lock_age.__file__).parents[1] / "uv.lock").read_text(encoding="utf-8")
     found = lock_age.releases(text)
-    assert ("fastapi", "0.162.2") in found
+    # By name only: a version here would fail on every dependency update.
+    assert {"fastapi", "vedette"} <= {name for name, _ in found}
     assert all(released is not None for (name, _), released in found.items() if name != "vedette")
